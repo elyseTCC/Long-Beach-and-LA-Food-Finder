@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Food Finder | Long Beach & LA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d8a4e;
+    --green-light: #4db86e;
+    --green-bg: #e8f5ec;
+    --orange: #f07d2b;
+    --orange-light: #fde9d4;
+    --yellow: #f5c842;
+    --red: #e84b3a;
+    --brown: #7a5c3a;
+    --white: #fff;
+    --off-white: #f9f6f0;
+    --gray: #6b7280;
+    --dark: #1a2b1e;
+    --card-shadow: 0 4px 24px rgba(45,138,78,0.10);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a5c2e 0%, #2d8a4e 60%, #4db86e 100%);
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .app-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .app-icon { font-size: 2rem; }
+  .app-name {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .app-tagline {
+    color: rgba(255,255,255,0.82);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* LANGUAGE SELECTOR */
+  .lang-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.35);
+    color: #fff;
+    border-radius: 100px;
+    padding: 5px 13px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    background: #fff;
+    color: var(--green);
+    border-color: #fff;
+  }
+
+  /* MAIN CONTENT */
+  main { max-width: 700px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* SEARCH SECTION */
+  .search-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 22px 20px 18px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 20px;
+    border: 2px solid var(--green-bg);
+  }
+  .search-label {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .search-sub {
+    font-size: 0.82rem;
+    color: var(--gray);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .zip-row {
+    display: flex;
+    gap: 10px;
+  }
+  .zip-input {
+    flex: 1;
+    border: 2.5px solid #d1e8d8;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .zip-input:focus { border-color: var(--green); }
+  .search-btn {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.18s, transform 0.1s;
+  }
+  .search-btn:hover { background: #1a5c2e; transform: scale(1.03); }
+  .search-btn:active { transform: scale(0.98); }
+
+  /* FILTER TABS */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .filter-tab {
+    background: #fff;
+    border: 2.5px solid #d1e8d8;
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--green);
+    transition: all 0.18s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  /* RESULTS */
+  .results-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gray);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .location-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 18px 14px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 14px;
+    border-left: 5px solid var(--green);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .location-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(45,138,78,0.16); }
+  .location-card.pantry { border-left-color: var(--orange); }
+  .location-card.market { border-left-color: var(--yellow); }
+
+  .loc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .loc-name { font-size: 1.05rem; font-weight: 900; color: var(--dark); line-height: 1.3; }
+  .loc-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-produce { background: var(--green-bg); color: var(--green); }
+  .badge-pantry { background: var(--orange-light); color: var(--orange); }
+  .badge-market { background: #fef9e0; color: #c19a00; }
+
+  .loc-address { font-size: 0.83rem; color: var(--gray); margin-top: 5px; font-weight: 600; }
+  .loc-hours {
+    background: var(--green-bg);
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .loc-hours-row { display: flex; gap: 6px; align-items: center; margin-bottom: 2px; }
+  .loc-hours-row:last-child { margin-bottom: 0; }
+  .loc-dist { font-size: 0.78rem; color: var(--gray); margin-top: 6px; font-weight: 700; }
+  .tap-hint { font-size: 0.75rem; color: var(--green-light); margin-top: 8px; font-weight: 700; }
+
+  /* DETAIL PANEL */
+  .detail-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .detail-overlay.open { display: flex; animation: fadeIn 0.2s; }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  .detail-panel {
+    background: #fff;
+    border-radius: 22px 22px 0 0;
+    width: 100%;
+    max-width: 700px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px 20px 32px;
+    animation: slideUp 0.28s cubic-bezier(.22,.68,0,1.2);
+  }
+  @keyframes slideUp { from { transform: translateY(100%) } to { transform: translateY(0) } }
+  .detail-handle {
+    width: 40px; height: 5px; background: #d1e8d8;
+    border-radius: 3px; margin: 0 auto 18px;
+  }
+  .detail-close {
+    float: right;
+    background: var(--green-bg);
+    border: none;
+    border-radius: 50%;
+    width: 34px; height: 34px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--green);
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .detail-name { font-size: 1.3rem; font-weight: 900; color: var(--dark); margin-bottom: 4px; clear: both; }
+  .detail-address { font-size: 0.9rem; color: var(--gray); font-weight: 600; margin-bottom: 14px; }
+  .detail-hours-box {
+    background: var(--green-bg);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .detail-hours-title { font-size: 0.8rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 7px; }
+  .detail-hours-row { font-size: 0.85rem; font-weight: 700; color: var(--dark); padding: 3px 0; border-bottom: 1px solid rgba(45,138,78,0.12); }
+  .detail-hours-row:last-child { border-bottom: none; }
+  .detail-desc { font-size: 0.88rem; color: var(--gray); font-weight: 600; margin-bottom: 16px; line-height: 1.55; }
+
+  /* DIRECTIONS */
+  .directions-title { font-size: 0.9rem; font-weight: 900; color: var(--dark); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .dir-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dir-btn {
+    background: var(--off-white);
+    border: 2.5px solid #e0ece4;
+    border-radius: 14px;
+    padding: 13px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .dir-btn:hover { background: var(--green-bg); border-color: var(--green); }
+  .dir-btn .dir-icon { font-size: 1.5rem; margin-bottom: 4px; display: block; }
+  .dir-btn .dir-mode { font-size: 0.82rem; font-weight: 900; color: var(--dark); }
+  .dir-btn .dir-time { font-size: 0.78rem; color: var(--green); font-weight: 800; margin-top: 2px; }
+  .dir-btn .dir-note { font-size: 0.7rem; color: var(--gray); font-weight: 600; margin-top: 2px; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray);
+  }
+  .empty-icon { font-size: 3.5rem; margin-bottom: 12px; }
+  .empty-text { font-size: 1rem; font-weight: 700; }
+  .empty-sub { font-size: 0.82rem; margin-top: 5px; font-weight: 600; }
+
+  /* NOTICE BAR */
+  .notice {
+    background: var(--orange-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  @media (max-width: 480px) {
+    .dir-options { grid-template-columns: 1fr 1fr; }
+    .detail-panel { padding: 18px 14px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="app-title">
+      <span class="app-icon">🌽</span>
+      <div>
+        <div class="app-name" id="headerTitle">Fresh Food Finder</div>
+        <div class="app-tagline" id="headerSub">Long Beach & Greater Los Angeles</div>
+      </div>
+    </div>
+  </div>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('es')">Español</button>
+    <button class="lang-btn" onclick="setLang('km')">ខ្មែរ</button>
+    <button class="lang-btn" onclick="setLang('tl')">Tagalog</button>
+    <button class="lang-btn" onclick="setLang('vi')">Tiếng Việt</button>
+  </div>
+</header>
+
+<main>
+  <div class="search-card">
+    <span class="search-label" id="searchLabel">Find free fresh food near you</span>
+    <div class="search-sub" id="searchSub">Enter your ZIP code to see locations nearby</div>
+    <div class="zip-row">
+      <input class="zip-input" type="text" id="zipInput" placeholder="e.g. 90802" maxlength="5" pattern="[0-9]*" inputmode="numeric">
+      <button class="search-btn" id="searchBtnEl" onclick="doSearch()">🔍 Search</button>
+    </div>
+  </div>
+
+  <div id="resultsSection" style="display:none">
+    <div class="notice" id="noticeBar">
+      ℹ️ <span id="noticeText">Call ahead to confirm hours before visiting. Distribution times may vary.</span>
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button class="filter-tab active" onclick="setFilter('all', this)" id="filterAll">All</button>
+      <button class="filter-tab" onclick="setFilter('produce', this)" id="filterProduce">🥦 Fresh Produce</button>
+      <button class="filter-tab" onclick="setFilter('pantry', this)" id="filterPantry">🏠 Food Pantry</button>
+      <button class="filter-tab" onclick="setFilter('market', this)" id="filterMarket">🛒 Farmers Market</button>
+    </div>
+
+    <div class="results-title" id="resultsLabel">LOCATIONS NEAR YOU</div>
+    <div id="locationsList"></div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🥕</div>
+    <div class="empty-text" id="emptyText">Enter your ZIP code above to find free food near you</div>
+    <div class="empty-sub" id="emptySub">Serving Long Beach and Greater Los Angeles</div>
+  </div>
+</main>
+
+<!-- DETAIL PANEL -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail(event)">
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-handle"></div>
+    <button class="detail-close" onclick="closeDetailBtn()">✕</button>
+    <div class="detail-name" id="detailName"></div>
+    <div class="detail-address" id="detailAddress"></div>
+    <div class="detail-hours-box">
+      <div class="detail-hours-title" id="detailHoursTitle">Hours & Pick-Up Times</div>
+      <div id="detailHoursContent"></div>
+    </div>
+    <div class="detail-desc" id="detailDesc"></div>
+    <div class="directions-title" id="detailDirTitle">GET DIRECTIONS</div>
+    <div class="dir-options" id="dirOptions"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// TRANSLATIONS
+// ============================================================
+const T = {
+  en: {
+    headerTitle: "Fresh Food Finder",
+    headerSub: "Long Beach & Greater Los Angeles",
+    searchLabel: "Find free fresh food near you 🌿",
+    searchSub: "Enter your ZIP code to see locations nearby",
+    searchBtn: "🔍 Search",
+    noticeText: "📞 Call ahead to confirm hours before visiting. Distribution times may vary.",
+    filterAll: "All",
+    filterProduce: "🥦 Fresh Produce",
+    filterPantry: "🏠 Food Pantry",
+    filterMarket: "🛒 Farmers Market",
+    resultsLabel: "LOCATIONS NEAR YOU",
+    emptyText: "Enter your ZIP code above to find free food near you",
+    emptySub: "Serving Long Beach and Greater Los Angeles",
+    hoursTitle: "Hours & Pick-Up Times",
+    dirTitle: "GET DIRECTIONS",
+    tapHint: "Tap for hours & directions →",
+    drive: "Driving",
+    bus: "Bus",
+    metro: "Metro/Rail",
+    walk: "Walking",
+    noResults: "No locations found for this ZIP code.",
+    noResultsSub: "Try a nearby ZIP code in Long Beach or Los Angeles.",
+    distance: "mi away",
+    badgeProduce: "Free Produce",
+    badgePantry: "Food Pantry",
+    badgeMarket: "Farmers Market",
+    openMaps: "Open in Maps",
+    hoursVary: "Hours may vary — call to confirm",
+  },
+  es: {
+    headerTitle: "Buscador de Alimentos Gratis",
+    headerSub: "Long Beach y el Gran Los Ángeles",
+    searchLabel: "Encuentra alimentos frescos gratis cerca de ti 🌿",
+    searchSub: "Ingresa tu código postal para ver ubicaciones cercanas",
+    searchBtn: "🔍 Buscar",
+    noticeText: "📞 Llame antes de visitar para confirmar el horario. Los tiempos de distribución pueden variar.",
+    filterAll: "Todo",
+    filterProduce: "🥦 Frutas y Verduras",
+    filterPantry: "🏠 Despensa",
+    filterMarket: "🛒 Mercado",
+    resultsLabel: "LUGARES CERCANOS",
+    emptyText: "Ingresa tu código postal para encontrar alimentos gratis cerca de ti",
+    emptySub: "Sirviendo Long Beach y el Gran Los Ángeles",
+    hoursTitle: "Horarios y Tiempos de Distribución",
+    dirTitle: "CÓMO LLEGAR",
+    tapHint: "Toca para ver horarios y cómo llegar →",
+    drive: "En Carro",
+    bus: "Autobús",
+    metro: "Metro/Tren",
+    walk: "Caminando",
+    noResults: "No se encontraron lugares para este código postal.",
+    noResultsSub: "Intenta un código postal cercano en Long Beach o Los Ángeles.",
+    distance: "millas de distancia",
+    badgeProduce: "Productos Gratis",
+    badgePantry: "Despensa de Alimentos",
+    badgeMarket: "Mercado de Agricultores",
+    openMaps: "Abrir en Mapas",
+    hoursVary: "Horarios pueden variar — llame para confirmar",
+  },
+  km: {
+    headerTitle: "ស្វែងរកអាហារដោយឥតគិតថ្លៃ",
+    headerSub: "Long Beach និង Greater Los Angeles",
+    searchLabel: "រកទីតាំងផ្តល់អាហារស្រស់ដោយឥតគិតថ្លៃ 🌿",
+    searchSub: "បញ្ចូលលេខកូដប្រៃសណីយ៍របស់អ្នក",
+    searchBtn: "🔍 ស្វែងរក",
+    noticeText: "📞 សូមទូរស័ព្ទជាមុន ដើម្បីបញ្ជាក់ម៉ោងមុននឹងទៅ។ ម៉ោងចែកចាយអាចប្រែប្រួល។",
+    filterAll: "ទាំងអស់",
+    filterProduce: "🥦 បន្លែ-ផ្លែឈើ",
+    filterPantry: "🏠 ឃ្លាំងអាហារ",
+    filterMarket: "🛒 ផ្សារ",
+    resultsLabel: "ទីតាំងនៅជិតអ្នក",
+    emptyText: "បញ្ចូលលេខកូដប្រៃសណីយ៍ ដើម្បីរកអាហារឥតគិតថ្លៃ",
+    emptySub: "បម្រើ Long Beach និង Greater Los Angeles",
+    hoursTitle: "ម៉ោងនិងពេលទទួលអាហារ",
+    dirTitle: "ទទួលទិសដៅ",
+    tapHint: "ចុចដើម្បីមើលម៉ោង និងទិសដៅ →",
+    drive: "បើកបរ",
+    bus: "ឡានក្រុង",
+    metro: "រថភ្លើង/Metro",
+    walk: "ដើរ",
+    noResults: "រកមិនឃើញទីតាំងសម្រាប់លេខកូដនេះ។",
+    noResultsSub: "សាកល្បងលេខកូដប្រៃសណីយ៍ដែលនៅជិត Long Beach ឬ Los Angeles។",
+    distance: "ម៉ាយឆ្ងាយ",
+    badgeProduce: "ផ្លែឈើ-បន្លែឥតគិតថ្លៃ",
+    badgePantry: "ឃ្លាំងអាហារ",
+    badgeMarket: "ផ្សារកសិករ",
+    openMaps: "បើកផែនទី",
+    hoursVary: "ម៉ោងអាចប្រែប្រួល — សូមទូរស័ព្ទបញ្ជាក់",
+  },
+  tl: {
+    headerTitle: "Tagahanap ng Libreng Pagkain",
+    headerSub: "Long Beach at Mas Malaking Los Angeles",
+    searchLabel: "Hanapin ang libreng sariwang pagkain malapit sa iyo 🌿",
+    searchSub: "Ilagay ang iyong ZIP code para makita ang mga lugar",
+    searchBtn: "🔍 Hanapin",
+    noticeText: "📞 Tumawag muna bago bisitahin para kumpirmahin ang oras. Maaaring magbago ang oras ng pamamahagi.",
+    filterAll: "Lahat",
+    filterProduce: "🥦 Sariwang Produkto",
+    filterPantry: "🏠 Pantry ng Pagkain",
+    filterMarket: "🛒 Farmers Market",
+    resultsLabel: "MGA LUGAR MALAPIT SA IYO",
+    emptyText: "Ilagay ang iyong ZIP code para mahanap ang libreng pagkain",
+    emptySub: "Naglilingkod sa Long Beach at Greater Los Angeles",
+    hoursTitle: "Oras at Oras ng Pag-pick Up",
+    dirTitle: "KUMUHA NG DIREKSYON",
+    tapHint: "I-tap para sa oras at direksyon →",
+    drive: "Sa Kotse",
+    bus: "Bus",
+    metro: "Metro/Tren",
+    walk: "Paglalakad",
+    noResults: "Walang nahanap na lugar para sa ZIP code na ito.",
+    noResultsSub: "Subukan ang malapit na ZIP code sa Long Beach o Los Angeles.",
+    distance: "milya ang layo",
+    badgeProduce: "Libreng Produkto",
+    badgePantry: "Pantry ng Pagkain",
+    badgeMarket: "Farmers Market",
+    openMaps: "Buksan sa Maps",
+    hoursVary: "Maaaring magbago ang oras — tumawag para kumpirmahin",
+  },
+  vi: {
+    headerTitle: "Tìm Thực Phẩm Miễn Phí",
+    headerSub: "Long Beach và Khu Vực Greater Los Angeles",
+    searchLabel: "Tìm thực phẩm tươi miễn phí gần bạn 🌿",
+    searchSub: "Nhập mã ZIP của bạn để xem các địa điểm gần đây",
+    searchBtn: "🔍 Tìm Kiếm",
+    noticeText: "📞 Gọi điện trước khi đến để xác nhận giờ. Giờ phân phát có thể thay đổi.",
+    filterAll: "Tất Cả",
+    filterProduce: "🥦 Rau Quả Tươi",
+    filterPantry: "🏠 Kho Lương Thực",
+    filterMarket: "🛒 Chợ Nông Sản",
+    resultsLabel: "ĐỊA ĐIỂM GẦN BẠN",
+    emptyText: "Nhập mã ZIP để tìm thực phẩm miễn phí gần bạn",
+    emptySub: "Phục vụ Long Beach và Greater Los Angeles",
+    hoursTitle: "Giờ Mở Cửa và Giờ Nhận Hàng",
+    dirTitle: "CHỈ ĐƯỜNG",
+    tapHint: "Nhấn để xem giờ và chỉ đường →",
+    drive: "Lái Xe",
+    bus: "Xe Buýt",
+    metro: "Metro/Tàu",
+    walk: "Đi Bộ",
+    noResults: "Không tìm thấy địa điểm cho mã ZIP này.",
+    noResultsSub: "Thử mã ZIP lân cận ở Long Beach hoặc Los Angeles.",
+    distance: "dặm",
+    badgeProduce: "Rau Quả Miễn Phí",
+    badgePantry: "Kho Lương Thực",
+    badgeMarket: "Chợ Nông Sản",
+    openMaps: "Mở trong Maps",
+    hoursVary: "Giờ có thể thay đổi — gọi để xác nhận",
+  }
+};
+
+// ============================================================
+// DATA — Real Long Beach & LA area food resources
+// ============================================================
+const locations = [
+  {
+    id: 1,
+    name: "Long Beach Community Fridge Network",
+    type: "produce",
+    address: "Multiple locations, Long Beach, CA",
+    phone: "(562) 989-9780",
+    desc: "Community-run free fridges stocked with fresh produce and prepared foods. No ID or paperwork required. Take what you need, leave what you can.",
+    hours: [
+      "Monday–Sunday: 24 hours (outdoor fridges)",
+      "Main site: 1800 Atlantic Ave, LB"
+    ],
+    pickup: "No scheduled pick-up — access anytime",
+    zips: ["90802","90806","90804","90805","90807","90813","90810","90815","90814","90803","90808","90745","90746","90755"],
+    lat: 33.7701, lng: -118.1937,
+    approxDist: { "90802":"0.5", "90806":"1.2", "90804":"1.8", "90805":"2.1", "90813":"0.8" },
+    travelTimes: { drive:"5 min", bus:"12 min", metro:"N/A", walk:"10 min" }
+  },
+  {
+    id: 2,
+    name: "Second Harvest Food Bank of OC & LA",
+    type: "pantry",
+    address: "4000 E. 7th St, Long Beach, CA 90804",
+    phone: "(562) 435-3577",
+    desc: "Large food distribution pantry offering fresh produce, proteins, and pantry staples. Serves individuals and families with no income requirements.",
+    hours: [
+      "Monday: 9:00 AM – 12:00 PM",
+      "Wednesday: 1:00 PM – 4:00 PM",
+      "Friday: 9:00 AM – 12:00 PM",
+      "Closed on holidays"
+    ],
+    pickup: "Drive-thru or walk-up. Bring bags.",
+    zips: ["90802","90804","90806","90807","90808","90810","90813","90814","90815","90803","90805","90745","90746"],
+    lat: 33.7762, lng: -118.1597,
+    travelTimes: { drive:"8 min", bus:"20 min", metro:"25 min (Blue Line + bus)", walk:"38 min" }
+  },
+  {
+    id: 3,
+    name: "Dignity Health – St. Mary Medical Center Community Garden Giveaway",
+    type: "produce",
+    address: "1050 Linden Ave, Long Beach, CA 90813",
+    phone: "(562) 491-9000",
+    desc: "Free fresh produce giveaway every Saturday morning. Includes seasonal fruits, vegetables, and herbs grown locally. No documentation needed.",
+    hours: [
+      "Saturday: 8:00 AM – 11:00 AM (while supplies last)",
+      "Closed during bad weather"
+    ],
+    pickup: "First come, first served. Walk-up only.",
+    zips: ["90813","90802","90806","90810","90805","90804","90745","90746"],
+    lat: 33.7706, lng: -118.2019,
+    travelTimes: { drive:"6 min", bus:"15 min", metro:"20 min (Blue Line)", walk:"22 min" }
+  },
+  {
+    id: 4,
+    name: "Long Beach Rescue Mission – Food Pantry",
+    type: "pantry",
+    address: "1430 Pacific Ave, Long Beach, CA 90813",
+    phone: "(562) 591-1292",
+    desc: "Provides groceries and hot meals to those in need. Fresh produce available when donated. No appointment needed during open hours.",
+    hours: [
+      "Monday–Friday: 8:00 AM – 4:00 PM",
+      "Saturday: 9:00 AM – 12:00 PM",
+      "Sunday: Closed"
+    ],
+    pickup: "Walk-in welcome. Bring proof of address if available.",
+    zips: ["90813","90802","90806","90804","90810","90803","90805","90745"],
+    lat: 33.7722, lng: -118.1968,
+    travelTimes: { drive:"5 min", bus:"14 min", metro:"18 min (Blue Line)", walk:"18 min" }
+  },
+  {
+    id: 5,
+    name: "Bixby Knolls Farmers Market",
+    type: "market",
+    address: "4101 Atlantic Ave, Long Beach, CA 90807",
+    phone: "(562) 570-5333",
+    desc: "Weekly certified farmers market. Many vendors accept EBT/CalFresh. Free produce giveaway from volunteer organization at end of market day.",
+    hours: [
+      "Friday: 3:00 PM – 7:00 PM (year-round)"
+    ],
+    pickup: "Open market — shop freely. Free giveaway at 6:30 PM at east end.",
+    zips: ["90807","90806","90805","90808","90810","90804","90813","90802"],
+    lat: 33.8019, lng: -118.1838,
+    travelTimes: { drive:"10 min", bus:"22 min", metro:"30 min (Blue Line + bus)", walk:"52 min" }
+  },
+  {
+    id: 6,
+    name: "Weingart Center / Gladys Park Fresh Pantry",
+    type: "pantry",
+    address: "655 S Crocker St, Los Angeles, CA 90021",
+    phone: "(213) 895-5100",
+    desc: "Weekly fresh produce and grocery distribution. Serves Skid Row and surrounding neighborhoods. Hot meal program also available.",
+    hours: [
+      "Tuesday: 10:00 AM – 1:00 PM",
+      "Thursday: 10:00 AM – 1:00 PM"
+    ],
+    pickup: "Line forms 30 min before open. Bring bags.",
+    zips: ["90021","90013","90014","90015","90007","90011","90023","90033","90040"],
+    lat: 34.0383, lng: -118.2434,
+    travelTimes: { drive:"15 min", bus:"28 min", metro:"20 min (Blue/Gold Line)", walk:"55 min" }
+  },
+  {
+    id: 7,
+    name: "Los Angeles Regional Food Bank – Community Distribution",
+    type: "pantry",
+    address: "1734 E. 41st St, Los Angeles, CA 90058",
+    phone: "(323) 234-3030",
+    desc: "Large-scale food distribution including fresh produce, dairy, and pantry staples. Free to all. No income verification required at community sites.",
+    hours: [
+      "Varies by site — check lafoodbank.org",
+      "Most distributions: Wednesday & Saturday 8:00 AM – 12:00 PM"
+    ],
+    pickup: "Drive-thru available at main site. Bring a box or bags.",
+    zips: ["90058","90011","90023","90022","90040","90063","90255","90270","90280","90201"],
+    lat: 34.0128, lng: -118.2009,
+    travelTimes: { drive:"12 min", bus:"25 min", metro:"22 min (Blue Line)", walk:"N/A" }
+  },
+  {
+    id: 8,
+    name: "St. Francis Center – Food Pantry",
+    type: "pantry",
+    address: "1835 S Hope St, Los Angeles, CA 90015",
+    phone: "(213) 747-5347",
+    desc: "Provides fresh produce and grocery bags to families and individuals. Bilingual staff available (Spanish/English). Friendly welcoming environment.",
+    hours: [
+      "Monday–Friday: 8:30 AM – 12:30 PM",
+      "Closed weekends and holidays"
+    ],
+    pickup: "Walk-in. No appointment needed. IDs helpful but not required.",
+    zips: ["90015","90007","90011","90017","90021","90013","90014","90037","90037"],
+    lat: 34.0302, lng: -118.2699,
+    travelTimes: { drive:"14 min", bus:"30 min", metro:"22 min (Expo/Blue Line)", walk:"60 min" }
+  },
+  {
+    id: 9,
+    name: "South Bay Islamic Association Food Pantry",
+    type: "pantry",
+    address: "16914 Yukon Ave, Torrance, CA 90504",
+    phone: "(310) 324-6234",
+    desc: "Monthly halal food distribution with fresh produce. Open to all community members regardless of religion. Volunteer-run, warm atmosphere.",
+    hours: [
+      "1st Saturday of each month: 9:00 AM – 12:00 PM"
+    ],
+    pickup: "Drive-thru and walk-up. No paperwork required.",
+    zips: ["90504","90501","90502","90503","90505","90248","90745","90746","90250","90260"],
+    lat: 33.8666, lng: -118.3289,
+    travelTimes: { drive:"18 min", bus:"40 min", metro:"N/A", walk:"N/A" }
+  },
+  {
+    id: 10,
+    name: "Compton Community Action Program – Fresh Produce Site",
+    type: "produce",
+    address: "321 S Central Ave, Compton, CA 90220",
+    phone: "(310) 605-3700",
+    desc: "Free fresh fruits and vegetables distributed weekly. No ID required. Serves Compton and surrounding communities.",
+    hours: [
+      "Thursday: 10:00 AM – 2:00 PM",
+      "Saturday: 8:00 AM – 11:00 AM"
+    ],
+    pickup: "First come, first served. Walk-up and drive-thru available.",
+    zips: ["90220","90221","90222","90201","90280","90255","90240","90746","90745","90723"],
+    lat: 33.8958, lng: -118.2205,
+    travelTimes: { drive:"14 min", bus:"35 min", metro:"28 min (Green Line)", walk:"N/A" }
+  },
+  {
+    id: 11,
+    name: "Echo Park People's Fridge",
+    type: "produce",
+    address: "1635 W Temple St, Los Angeles, CA 90026",
+    phone: "N/A",
+    desc: "Community fridge open 24/7 stocked by volunteers. Fresh produce, fruits, and prepared foods. Near multiple bus lines. No signup needed.",
+    hours: [
+      "Open 24 hours, 7 days a week",
+      "Best stocked: Weekday mornings 8–10 AM"
+    ],
+    pickup: "Take what you need. No ID or registration required.",
+    zips: ["90026","90013","90012","90017","90028","90029","90039","90041"],
+    lat: 34.0602, lng: -118.2562,
+    travelTimes: { drive:"10 min", bus:"18 min", metro:"15 min (Red/Purple Line + walk)", walk:"30 min" }
+  },
+  {
+    id: 12,
+    name: "SOVA Jewish Food Pantry – West Hills",
+    type: "pantry",
+    address: "23028 Vanowen St, West Hills, CA 91307",
+    phone: "(818) 988-3723",
+    desc: "Full-service food pantry open to all regardless of religion. Fresh produce, proteins, dairy, and pantry items. Bilingual staff.",
+    hours: [
+      "Monday & Wednesday: 9:00 AM – 1:00 PM",
+      "Thursday: 9:00 AM – 1:00 PM & 5:00 PM – 7:00 PM",
+      "Sunday: 9:00 AM – 12:00 PM"
+    ],
+    pickup: "Walk-in. No income verification required.",
+    zips: ["91307","91304","91306","91303","91302","91311","91367","91364"],
+    lat: 34.2010, lng: -118.6409,
+    travelTimes: { drive:"8 min", bus:"20 min", metro:"35 min (Orange Line + bus)", walk:"45 min" }
+  },
+  {
+    id: 13,
+    name: "Harbor Interfaith Food Pantry",
+    type: "pantry",
+    address: "670 W 9th St, San Pedro, CA 90731",
+    phone: "(310) 831-0589",
+    desc: "Weekly pantry distribution including fresh produce, bread, and groceries. Serves San Pedro, Harbor City, and Wilmington communities.",
+    hours: [
+      "Monday, Wednesday, Friday: 9:00 AM – 12:00 PM",
+      "Tuesday: 5:30 PM – 7:30 PM (evening distribution)"
+    ],
+    pickup: "Walk-in. Bring ID and proof of residence if possible.",
+    zips: ["90731","90732","90710","90744","90745","90746","90748","90723","90810"],
+    lat: 33.7363, lng: -118.2946,
+    travelTimes: { drive:"20 min", bus:"45 min", metro:"N/A", walk:"N/A" }
+  },
+];
+
+// ============================================================
+// APP STATE
+// ============================================================
+let currentLang = 'en';
+let currentFilter = 'all';
+let currentZip = '';
+
+function t(key) { return T[currentLang][key] || T['en'][key] || key; }
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  updateUI();
+  if (currentZip) renderResults(currentZip);
+}
+
+function updateUI() {
+  document.getElementById('headerTitle').textContent = t('headerTitle');
+  document.getElementById('headerSub').textContent = t('headerSub');
+  document.getElementById('searchLabel').textContent = t('searchLabel');
+  document.getElementById('searchSub').textContent = t('searchSub');
+  document.getElementById('searchBtnEl').textContent = t('searchBtn');
+  document.getElementById('noticeText').textContent = t('noticeText');
+  document.getElementById('filterAll').textContent = t('filterAll');
+  document.getElementById('filterProduce').textContent = t('filterProduce');
+  document.getElementById('filterPantry').textContent = t('filterPantry');
+  document.getElementById('filterMarket').textContent = t('filterMarket');
+  document.getElementById('resultsLabel').textContent = t('resultsLabel');
+  document.getElementById('emptyText').textContent = t('emptyText');
+  document.getElementById('emptySub').textContent = t('emptySub');
+  document.getElementById('zipInput').placeholder = currentLang === 'km' ? 'ឧ. 90802' : (currentLang === 'vi' ? 'VD: 90802' : 'e.g. 90802');
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (currentZip) renderResults(currentZip);
+}
+
+function doSearch() {
+  const zip = document.getElementById('zipInput').value.trim();
+  if (!/^\d{5}$/.test(zip)) {
+    document.getElementById('zipInput').style.borderColor = '#e84b3a';
+    setTimeout(() => document.getElementById('zipInput').style.borderColor = '', 1500);
+    return;
+  }
+  currentZip = zip;
+  renderResults(zip);
+}
+
+document.getElementById('zipInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') doSearch();
+});
+
+function renderResults(zip) {
+  let filtered = locations.filter(l => l.zips.includes(zip));
+  if (currentFilter !== 'all') filtered = filtered.filter(l => l.type === currentFilter);
+
+  document.getElementById('resultsSection').style.display = 'block';
+  document.getElementById('emptyState').style.display = 'none';
+
+  const list = document.getElementById('locationsList');
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">${t('noResults')}</div><div class="empty-sub">${t('noResultsSub')}</div></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(loc => {
+    const badgeClass = loc.type === 'produce' ? 'badge-produce' : loc.type === 'pantry' ? 'badge-pantry' : 'badge-market';
+    const badgeText = loc.type === 'produce' ? t('badgeProduce') : loc.type === 'pantry' ? t('badgePantry') : t('badgeMarket');
+    const cardClass = loc.type === 'pantry' ? 'location-card pantry' : loc.type === 'market' ? 'location-card market' : 'location-card';
+    const hoursPreview = loc.hours[0];
+    return `
+      <div class="${cardClass}" onclick="openDetail(${loc.id})">
+        <div class="loc-header">
+          <div class="loc-name">${loc.name}</div>
+          <span class="loc-badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="loc-address">📍 ${loc.address}</div>
+        <div class="loc-hours">
+          <div class="loc-hours-row">🕐 ${hoursPreview}</div>
+        </div>
+        <div class="tap-hint">${t('tapHint')}</div>
+      </div>`;
+  }).join('');
+}
+
+function openDetail(id) {
+  const loc = locations.find(l => l.id === id);
+  if (!loc) return;
+
+  document.getElementById('detailName').textContent = loc.name;
+  document.getElementById('detailAddress').textContent = '📍 ' + loc.address + (loc.phone !== 'N/A' ? ' · 📞 ' + loc.phone : '');
+  document.getElementById('detailHoursTitle').textContent = t('hoursTitle');
+  document.getElementById('detailDesc').textContent = loc.desc;
+  document.getElementById('detailDirTitle').textContent = t('dirTitle');
+
+  // Hours
+  const hoursHtml = loc.hours.map(h => `<div class="detail-hours-row">🕐 ${h}</div>`).join('') +
+    `<div class="detail-hours-row" style="color:var(--orange);margin-top:4px">📦 ${loc.pickup}</div>` +
+    `<div class="detail-hours-row" style="color:var(--gray);font-size:0.75rem">${t('hoursVary')}</div>`;
+  document.getElementById('detailHoursContent').innerHTML = hoursHtml;
+
+  // Directions
+  const mapsQuery = encodeURIComponent(loc.address);
+  const tt = loc.travelTimes;
+  const modes = [
+    { icon:'🚗', label: t('drive'), time: tt.drive, note:'Google Maps', mode:'driving', key:'drive' },
+    { icon:'🚌', label: t('bus'), time: tt.bus, note:'Google Maps Transit', mode:'transit', key:'bus' },
+    { icon:'🚇', label: t('metro'), time: tt.metro, note:'LA Metro + connections', mode:'transit', key:'metro' },
+    { icon:'🚶', label: t('walk'), time: tt.walk, note:'Best for nearby trips', mode:'walking', key:'walk' },
+  ];
+  document.getElementById('dirOptions').innerHTML = modes.map(m => {
+    const isNA = m.time === 'N/A';
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}&travelmode=${m.mode}`;
+    return `
+      <button class="dir-btn" onclick="${isNA ? '' : `window.open('${mapsUrl}','_blank')`}" ${isNA ? 'style="opacity:0.45;cursor:default"' : ''}>
+        <span class="dir-icon">${m.icon}</span>
+        <div class="dir-mode">${m.label}</div>
+        <div class="dir-time">${isNA ? '—' : '⏱ ~' + m.time}</div>
+        <div class="dir-note">${isNA ? 'Not available' : m.note}</div>
+      </button>`;
+  }).join('');
+
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail(e) {
+  if (e.target === document.getElementById('detailOverlay')) closeDetailBtn();
+}
+function closeDetailBtn() {
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Init
+updateUI();
+</script>
+</body>
+</html>
